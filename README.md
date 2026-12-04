@@ -4,9 +4,13 @@
   <strong>A Unity-inspired Godot 4.7.2 editor build</strong>
 </p>
 
-Zero Engine is a customized build of [Godot Engine](https://github.com/godotengine/godot),
-based on the `4.7.2-stable` source. It applies the Unity-like editor defaults
-from this repository's patch while preserving Godot's open-source engine.
+[![Latest release](https://img.shields.io/github/v/release/Default-26/zero-engine?display_name=tag)](https://github.com/Default-26/zero-engine/releases/latest)
+![Godot 4.7.2-stable](https://img.shields.io/badge/Godot-4.7.2--stable-478cbf?logo=godotengine&logoColor=white)
+![Windows x86_64](https://img.shields.io/badge/platform-Windows_x86__64-0078D6?logo=windows&logoColor=white)
+
+Zero Engine is a community fork of [Godot Engine](https://github.com/godotengine/godot),
+based on the `4.7.2-stable` source. It applies Unity-inspired editor defaults
+while preserving Godot's open-source engine.
 
 ## Download
 
@@ -17,12 +21,22 @@ The release archive includes:
 
 - The Windows x86_64 Godot editor.
 - `hub/`, a separate Godot project for locating and launching the editor.
-- The project README.
+- A copy of this README.
 
 ## What's customized
 
 - Unity-inspired default editor theme and dock layout.
 - A centered Play toolbar.
+
+The source changes are in `editor/editor_node.cpp` and
+`editor/settings/editor_settings.cpp`. The original patch is kept at
+[`patches/unity-like.patch`](patches/unity-like.patch).
+
+## Repository layout
+
+- `editor/`, `core/`, `scene/`, `servers/`, and other top-level folders: Godot engine source.
+- `hub/`: the separate launcher project.
+- `patches/`: the original customization patch.
 
 ## Build from source
 
@@ -42,7 +56,7 @@ for platform prerequisites.
 
 - Upstream: [godotengine/godot](https://github.com/godotengine/godot)
 - Base version: `4.7.2-stable`
-- License: [MIT](LICENSE)
+- License: [MIT](LICENSE.txt)
 
 Godot Engine is developed by the Godot contributors. This repository is an
 independent community customization and is not affiliated with or endorsed by

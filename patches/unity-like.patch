@@ -1,0 +1,139 @@
+diff --git a/.github/workflows/build-windows.yml b/.github/workflows/build-windows.yml
+new file mode 100644
+index 0000000..22a0d06
+--- /dev/null
++++ b/.github/workflows/build-windows.yml
+@@ -0,0 +1,26 @@
++name: Build Windows editor
++
++on:
++  workflow_dispatch:
++
++jobs:
++  build:
++    runs-on: windows-latest
++    steps:
++      - uses: actions/checkout@v4
++
++      - uses: actions/setup-python@v5
++        with:
++          python-version: "3.11"
++
++      - name: Install SCons
++        run: python -m pip install scons
++
++      - name: Build editor
++        run: scons platform=windows target=editor debug_symbols=no scu_build=yes -j4
++
++      - name: Upload editor
++        uses: actions/upload-artifact@v4
++        with:
++          name: godot-windows-editor
++          path: bin/*.exe
+diff --git a/editor/editor_node.cpp b/editor/editor_node.cpp
+index 5bc4649..92a6e90 100644
+--- a/editor/editor_node.cpp
++++ b/editor/editor_node.cpp
+@@ -9072,24 +9072,25 @@ EditorNode::EditorNode() {
+ 	project_title->set_visible(can_expand && menu_type == MENU_TYPE_GLOBAL);
+ 	left_spacer->add_child(project_title);
+ 
+-	HBoxContainer *main_editor_button_hb = memnew(HBoxContainer);
+-	main_editor_button_hb->set_mouse_filter(Control::MOUSE_FILTER_STOP);
+-	main_editor_button_hb->set_name("EditorMainScreenButtons");
+-	editor_main_screen->set_button_container(main_editor_button_hb);
+-	title_bar->add_child(main_editor_button_hb);
+-	title_bar->set_center_control(main_editor_button_hb);
++	// Unity-like toolbar: Play / Pause / Stop in the center, 2D / 3D / Script buttons to its right.
++	project_run_bar = memnew(EditorRunBar);
++	project_run_bar->set_mouse_filter(Control::MOUSE_FILTER_STOP);
++	title_bar->add_child(project_run_bar);
++	title_bar->set_center_control(project_run_bar);
++	project_run_bar->connect("play_pressed", callable_mp(this, &EditorNode::_project_run_started));
++	project_run_bar->connect("stop_pressed", callable_mp(this, &EditorNode::_project_run_stopped));
+ 
+-	// Spacer to center 2D / 3D / Script buttons.
++	// Spacer between the centered run bar and the main screen buttons.
+ 	right_spacer = memnew(Control);
+ 	right_spacer->set_mouse_filter(Control::MOUSE_FILTER_PASS);
+ 	right_spacer->set_h_size_flags(Control::SIZE_EXPAND_FILL);
+ 	title_bar->add_child(right_spacer);
+ 
+-	project_run_bar = memnew(EditorRunBar);
+-	project_run_bar->set_mouse_filter(Control::MOUSE_FILTER_STOP);
+-	title_bar->add_child(project_run_bar);
+-	project_run_bar->connect("play_pressed", callable_mp(this, &EditorNode::_project_run_started));
+-	project_run_bar->connect("stop_pressed", callable_mp(this, &EditorNode::_project_run_stopped));
++	HBoxContainer *main_editor_button_hb = memnew(HBoxContainer);
++	main_editor_button_hb->set_mouse_filter(Control::MOUSE_FILTER_STOP);
++	main_editor_button_hb->set_name("EditorMainScreenButtons");
++	editor_main_screen->set_button_container(main_editor_button_hb);
++	title_bar->add_child(main_editor_button_hb);
+ 
+ 	right_menu_hb = memnew(HBoxContainer);
+ 	right_menu_hb->set_mouse_filter(Control::MOUSE_FILTER_STOP);
+@@ -9204,14 +9205,16 @@ EditorNode::EditorNode() {
+ 	{
+ 		const String scene_key = SceneTreeDock::get_singleton()->get_effective_layout_key();
+ 		const String import_key = ImportDock::get_singleton()->get_effective_layout_key();
+-		default_layout->set_value(docks_section, "dock_3", vformat("%s,%s", scene_key, import_key));
++		const String history_key = history_dock->get_effective_layout_key();
++		// Unity-like: Hierarchy (Scene) on the left.
++		default_layout->set_value(docks_section, "dock_3", vformat("%s,%s,%s", scene_key, import_key, history_key));
+ 		default_layout->set_value(docks_section, "dock_3_selected_tab_idx", 0);
+ 	}
+ 	{
++		// Unity-like: Project window (FileSystem) along the whole bottom (DOCK_SLOT_BOTTOM_L is dock_10).
+ 		const String filesystem_key = filesystem_dock->get_effective_layout_key();
+-		const String history_key = history_dock->get_effective_layout_key();
+-		default_layout->set_value(docks_section, "dock_4", vformat("%s,%s", filesystem_key, history_key));
+-		default_layout->set_value(docks_section, "dock_4_selected_tab_idx", 0);
++		default_layout->set_value(docks_section, "dock_10", filesystem_key);
++		default_layout->set_value(docks_section, "dock_10_selected_tab_idx", 0);
+ 	}
+ 	{
+ 		const String inspector_key = InspectorDock::get_singleton()->get_effective_layout_key();
+diff --git a/editor/settings/editor_settings.cpp b/editor/settings/editor_settings.cpp
+index 8dc98d6..3912d21 100644
+--- a/editor/settings/editor_settings.cpp
++++ b/editor/settings/editor_settings.cpp
+@@ -602,20 +602,20 @@ void EditorSettings::_load_defaults(Ref<ConfigFile> p_extra_config) {
+ 
+ 	// Theme
+ 	EDITOR_SETTING_BASIC(Variant::BOOL, PROPERTY_HINT_ENUM, "interface/theme/follow_system_theme", false, "")
+-	EDITOR_SETTING_BASIC(Variant::STRING, PROPERTY_HINT_ENUM, "interface/theme/style", "Modern", "Modern,Classic")
+-	EDITOR_SETTING_BASIC(Variant::STRING, PROPERTY_HINT_ENUM, "interface/theme/color_preset", "Default", "Default,Breeze Dark,Godot 2,Godot 3,Gray,Light,Solarized (Dark),Solarized (Light),Black (OLED),Custom")
++	EDITOR_SETTING_BASIC(Variant::STRING, PROPERTY_HINT_ENUM, "interface/theme/style", "Classic", "Modern,Classic")
++	EDITOR_SETTING_BASIC(Variant::STRING, PROPERTY_HINT_ENUM, "interface/theme/color_preset", "Custom", "Default,Breeze Dark,Godot 2,Godot 3,Gray,Light,Solarized (Dark),Solarized (Light),Black (OLED),Custom")
+ 	EDITOR_SETTING_BASIC(Variant::STRING, PROPERTY_HINT_ENUM, "interface/theme/spacing_preset", "Default", "Compact,Default,Spacious,Custom")
+ 	EDITOR_SETTING(Variant::INT, PROPERTY_HINT_ENUM, "interface/theme/icon_and_font_color", 0, "Auto,Dark,Light")
+-	EDITOR_SETTING_BASIC(Variant::COLOR, PROPERTY_HINT_NONE, "interface/theme/base_color", Color(0.14, 0.14, 0.14), "")
+-	EDITOR_SETTING_BASIC(Variant::COLOR, PROPERTY_HINT_NONE, "interface/theme/accent_color", Color(0.34, 0.62, 1.0), "")
++	EDITOR_SETTING_BASIC(Variant::COLOR, PROPERTY_HINT_NONE, "interface/theme/base_color", Color(0.22, 0.22, 0.22), "")
++	EDITOR_SETTING_BASIC(Variant::COLOR, PROPERTY_HINT_NONE, "interface/theme/accent_color", Color(0.227, 0.475, 0.733), "")
+ 	EDITOR_SETTING_BASIC(Variant::BOOL, PROPERTY_HINT_NONE, "interface/theme/use_system_accent_color", false, "")
+-	EDITOR_SETTING_BASIC(Variant::FLOAT, PROPERTY_HINT_RANGE, "interface/theme/contrast", 0.3, "-1,1,0.01")
++	EDITOR_SETTING_BASIC(Variant::FLOAT, PROPERTY_HINT_RANGE, "interface/theme/contrast", 0.2, "-1,1,0.01")
+ 	EDITOR_SETTING(Variant::BOOL, PROPERTY_HINT_NONE, "interface/theme/draw_extra_borders", false, "")
+-	EDITOR_SETTING(Variant::FLOAT, PROPERTY_HINT_RANGE, "interface/theme/icon_saturation", 2.0, "0,2,0.01")
++	EDITOR_SETTING(Variant::FLOAT, PROPERTY_HINT_RANGE, "interface/theme/icon_saturation", 1.0, "0,2,0.01")
+ 	EDITOR_SETTING(Variant::INT, PROPERTY_HINT_ENUM, "interface/theme/draw_relationship_lines", (int32_t)EditorThemeManager::RELATIONSHIP_SELECTED_ONLY, "None,Selected Only,All")
+ 	EDITOR_SETTING(Variant::FLOAT, PROPERTY_HINT_RANGE, "interface/theme/relationship_line_opacity", 0.1, "0.00,1,0.01")
+-	EDITOR_SETTING(Variant::INT, PROPERTY_HINT_RANGE, "interface/theme/border_size", 0, "0,2,1")
+-	EDITOR_SETTING(Variant::INT, PROPERTY_HINT_RANGE, "interface/theme/corner_radius", 4, "0,6,1")
++	EDITOR_SETTING(Variant::INT, PROPERTY_HINT_RANGE, "interface/theme/border_size", 1, "0,2,1")
++	EDITOR_SETTING(Variant::INT, PROPERTY_HINT_RANGE, "interface/theme/corner_radius", 2, "0,6,1")
+ 	EDITOR_SETTING(Variant::INT, PROPERTY_HINT_RANGE, "interface/theme/base_spacing", 4, "0,8,1")
+ 	EDITOR_SETTING(Variant::INT, PROPERTY_HINT_RANGE, "interface/theme/additional_spacing", 0, "0,8,1")
+ 	EDITOR_SETTING_BASIC(Variant::BOOL, PROPERTY_HINT_NONE, "interface/theme/use_monospace_font_for_editor_symbols", true, "")
+@@ -892,8 +892,8 @@ void EditorSettings::_load_defaults(Ref<ConfigFile> p_extra_config) {
+ 	EDITOR_SETTING_BASIC(Variant::INT, PROPERTY_HINT_RANGE, "editors/grid_map/preview_size", 64, "16,128,1")
+ 
+ 	// 3D
+-	EDITOR_SETTING_BASIC(Variant::COLOR, PROPERTY_HINT_NONE, "editors/3d/primary_grid_color", Color(0.56, 0.56, 0.56, 0.5), "")
+-	EDITOR_SETTING_BASIC(Variant::COLOR, PROPERTY_HINT_NONE, "editors/3d/secondary_grid_color", Color(0.38, 0.38, 0.38, 0.5), "")
++	EDITOR_SETTING_BASIC(Variant::COLOR, PROPERTY_HINT_NONE, "editors/3d/primary_grid_color", Color(0.5, 0.5, 0.5, 0.35), "")
++	EDITOR_SETTING_BASIC(Variant::COLOR, PROPERTY_HINT_NONE, "editors/3d/secondary_grid_color", Color(0.5, 0.5, 0.5, 0.15), "")
+ 
+ 	// Use a similar color to the 2D editor selection.
+ 	EDITOR_SETTING_USAGE(Variant::COLOR, PROPERTY_HINT_NONE, "editors/3d/selection_box_color", Color(1.0, 0.5, 0), "", PROPERTY_USAGE_DEFAULT)
