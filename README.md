@@ -1,7 +1,7 @@
 # Zero Engine
 
 <p align="center">
-  <strong>A Unity-inspired Godot 4.7.2 editor build</strong>
+  <img src="assets/zero-engine-overview.svg" alt="Zero Engine project overview" width="100%">
 </p>
 
 [![Latest release](https://img.shields.io/github/v/release/Default-26/zero-engine?display_name=tag)](https://github.com/Default-26/zero-engine/releases/latest)
@@ -9,19 +9,25 @@
 ![Windows x86_64](https://img.shields.io/badge/platform-Windows_x86__64-0078D6?logo=windows&logoColor=white)
 
 Zero Engine is a community fork of [Godot Engine](https://github.com/godotengine/godot),
-based on the `4.7.2-stable` source. It applies Unity-inspired editor defaults
-while preserving Godot's open-source engine.
+based on `4.7.2-stable`. It brings Unity-inspired editor defaults to Godot
+while keeping the engine open source.
 
 ## Download
 
 Get the latest Windows x86_64 editor and the sample Hub project from
-[GitHub Releases](https://github.com/Default-26/zero-engine/releases/latest).
+[**GitHub Releases**](https://github.com/Default-26/zero-engine/releases/latest).
 
-The release archive includes:
+Each release archive includes:
 
 - The Windows x86_64 Godot editor.
 - `hub/`, a separate Godot project for locating and launching the editor.
 - A copy of this README.
+
+### Quick start
+
+1. Download and extract `godot-unity-build.zip`.
+2. Launch `godot.windows.editor.x86_64.exe` to open the editor.
+3. To try the Hub project, open `hub/project.godot` with the editor.
 
 ## What's customized
 

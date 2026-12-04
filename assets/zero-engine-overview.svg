@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="520" viewBox="0 0 1280 520" role="img" aria-labelledby="title description">
+  <title id="title">Zero Engine — Unity-inspired Godot editor</title>
+  <desc id="description">An illustrative editor layout showing a scene tree, central workspace, inspector, and centered play controls.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111827"/>
+      <stop offset="1" stop-color="#202b45"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8b7bff"/>
+      <stop offset="1" stop-color="#42c8ee"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#080c16" flood-opacity=".35"/>
+    </filter>
+  </defs>
+  <rect width="1280" height="520" rx="28" fill="url(#background)"/>
+  <circle cx="1120" cy="68" r="180" fill="#7567e8" opacity=".09"/>
+  <circle cx="1200" cy="455" r="230" fill="#32bde4" opacity=".06"/>
+
+  <g font-family="Inter, Segoe UI, Arial, sans-serif">
+    <text x="72" y="106" fill="#ffffff" font-size="48" font-weight="750">Zero Engine</text>
+    <rect x="72" y="128" width="84" height="5" rx="2.5" fill="url(#accent)"/>
+    <text x="72" y="170" fill="#bac6dc" font-size="19">A Unity-inspired editor experience, built on Godot 4.7.2</text>
+    <g transform="translate(72 195)">
+      <rect width="140" height="30" rx="15" fill="#242d46" stroke="#424c69"/>
+      <text x="70" y="20" text-anchor="middle" fill="#d8d5ff" font-size="12" font-weight="650">OPEN SOURCE</text>
+      <rect x="150" width="132" height="30" rx="15" fill="#242d46" stroke="#424c69"/>
+      <text x="216" y="20" text-anchor="middle" fill="#bdeeff" font-size="12" font-weight="650">WINDOWS x64</text>
+      <rect x="292" width="114" height="30" rx="15" fill="#242d46" stroke="#424c69"/>
+      <text x="349" y="20" text-anchor="middle" fill="#d8dff0" font-size="12" font-weight="650">GODOT 4.7.2</text>
+    </g>
+
+    <g transform="translate(72 258)" filter="url(#shadow)">
+      <rect width="1136" height="210" rx="14" fill="#141a28" stroke="#48516a"/>
+      <path d="M14 0h1108a14 14 0 0 1 14 14v25H0V14A14 14 0 0 1 14 0Z" fill="#252d40"/>
+      <circle cx="21" cy="20" r="5" fill="#fa7885"/>
+      <circle cx="40" cy="20" r="5" fill="#f3c76c"/>
+      <circle cx="59" cy="20" r="5" fill="#61d6a5"/>
+      <text x="568" y="24" text-anchor="middle" fill="#aebbd2" font-size="12">SCENE     GAME     SCRIPT</text>
+
+      <rect x="0" y="39" width="190" height="171" fill="#1b2232"/>
+      <text x="18" y="62" fill="#dfe7f7" font-size="12" font-weight="700">SCENE</text>
+      <text x="26" y="88" fill="#8bd8ef" font-size="12">▾  Main</text>
+      <text x="44" y="111" fill="#b9c5dc" font-size="11">◇  Camera2D</text>
+      <text x="44" y="133" fill="#b9c5dc" font-size="11">◇  Player</text>
+      <text x="44" y="155" fill="#b9c5dc" font-size="11">◇  World</text>
+
+      <rect x="190" y="39" width="756" height="171" fill="#20283a"/>
+      <text x="213" y="62" fill="#c6d0e4" font-size="11">2D VIEWPORT</text>
+      <path d="M568 76v112M288 132h560" stroke="#56627a" stroke-width="1" stroke-dasharray="4 5" opacity=".65"/>
+      <rect x="456" y="91" width="224" height="91" rx="8" fill="#293d58" stroke="#66cbea" stroke-width="2"/>
+      <circle cx="568" cy="136" r="22" fill="#8c7dff" opacity=".9"/>
+      <path d="m568 121 11 15-11 15-11-15Z" fill="#f6f7ff"/>
+      <text x="568" y="202" text-anchor="middle" fill="#93a2bb" font-size="10">Your game, your workspace</text>
+
+      <rect x="946" y="39" width="190" height="171" fill="#1b2232"/>
+      <text x="964" y="62" fill="#dfe7f7" font-size="12" font-weight="700">INSPECTOR</text>
+      <text x="964" y="89" fill="#aebbd2" font-size="10">Transform</text>
+      <rect x="964" y="99" width="150" height="24" rx="4" fill="#252e41"/>
+      <text x="975" y="115" fill="#8bd8ef" font-size="10">Position     0, 0</text>
+      <rect x="964" y="131" width="150" height="24" rx="4" fill="#252e41"/>
+      <text x="975" y="147" fill="#bdc9dc" font-size="10">Rotation        0°</text>
+      <text x="964" y="180" fill="#7787a2" font-size="10">NODE • 2D</text>
+
+      <path d="M0 39h1136M190 39v171M946 39v171" stroke="#414c63" stroke-width="1"/>
+      <g transform="translate(493 6)">
+        <rect width="150" height="28" rx="14" fill="#303c55" stroke="#596781"/>
+        <path d="m61 8 12 6-12 6Z" fill="#74e2ad"/>
+        <rect x="79" y="9" width="3" height="12" rx="1" fill="#e2bb72"/>
+        <text x="94" y="18" fill="#f1f5fc" font-size="10" font-weight="650">PLAY</text>
+      </g>
+    </g>
+    <text x="72" y="495" fill="#8796b0" font-size="12">Illustrative overview — not a screenshot of the running editor.</text>
+    <text x="1208" y="495" text-anchor="end" fill="#8796b0" font-size="12">DEFAULT-26 / ZERO-ENGINE</text>
+  </g>
+</svg>
