@@ -1,76 +1,49 @@
-# Godot Engine
+# Zero Engine
 
 <p align="center">
-  <a href="https://godotengine.org">
-    <img src="misc/logo/logo_outlined.svg" width="400" alt="Godot Engine logo">
-  </a>
+  <strong>A Unity-inspired Godot 4.7.2 editor build</strong>
 </p>
 
-## 2D and 3D cross-platform game engine
+Zero Engine is a customized build of [Godot Engine](https://github.com/godotengine/godot),
+based on the `4.7.2-stable` source. It applies the Unity-like editor defaults
+from this repository's patch while preserving Godot's open-source engine.
 
-**[Godot Engine](https://godotengine.org) is a feature-packed, cross-platform
-game engine to create 2D and 3D games from a unified interface.** It provides a
-comprehensive set of [common tools](https://godotengine.org/features), so that
-users can focus on making games without having to reinvent the wheel. Games can
-be exported with one click to a number of platforms, including the major desktop
-platforms (Linux, macOS, Windows), mobile platforms (Android, iOS), as well as
-Web-based platforms and [consoles](https://godotengine.org/consoles).
+## Download
 
-## Free, open source and community-driven
+Get the latest Windows x86_64 editor and the sample Hub project from
+[GitHub Releases](https://github.com/Default-26/zero-engine/releases/latest).
 
-Godot is completely free and open source under the very permissive [MIT license](https://godotengine.org/license).
-No strings attached, no royalties, nothing. The users' games are theirs, down
-to the last line of engine code. Godot's development is fully independent and
-community-driven, empowering users to help shape their engine to match their
-expectations. It is supported by the [Godot Foundation](https://godot.foundation/)
-not-for-profit.
+The release archive includes:
 
-Before being open sourced in [February 2014](https://github.com/godotengine/godot/commit/0b806ee0fc9097fa7bda7ac0109191c9c5e0a1ac),
-Godot had been developed by [Juan Linietsky](https://github.com/reduz) and
-[Ariel Manzur](https://github.com/punto-) for several years as an in-house
-engine, used to publish several work-for-hire titles.
+- The Windows x86_64 Godot editor.
+- `hub/`, a separate Godot project for locating and launching the editor.
+- The project README.
 
-![Screenshot of a 3D scene in the Godot Engine editor](https://raw.githubusercontent.com/godotengine/godot-design/master/screenshots/editor_tps_demo_1920x1080.jpg)
+## What's customized
 
-## Getting the engine
+- Unity-inspired default editor theme and dock layout.
+- A centered Play toolbar.
 
-### Binary downloads
+## Build from source
 
-Official binaries for the Godot editor and the export templates can be found
-[on the Godot website](https://godotengine.org/download).
+This project tracks Godot `4.7.2-stable` with the patch applied. Install the
+Godot build dependencies and SCons, then run:
 
-### Compiling from source
+```sh
+scons platform=windows use_mingw=yes arch=x86_64 target=editor \
+  debug_symbols=no scu_build=yes d3d12=no
+```
 
-[See the official docs](https://docs.godotengine.org/en/latest/engine_details/development/compiling)
-for compilation instructions for every supported platform.
+`d3d12=no` can be removed when the Direct3D 12 SDK dependencies are installed.
+See the [Godot compiling guide](https://docs.godotengine.org/en/stable/engine_details/development/compiling/index.html)
+for platform prerequisites.
 
-## Community and contributing
+## Upstream and license
 
-Godot is not only an engine but an ever-growing community of users and engine
-developers. The main community channels are listed [on the homepage](https://godotengine.org/community).
+- Upstream: [godotengine/godot](https://github.com/godotengine/godot)
+- Base version: `4.7.2-stable`
+- License: [MIT](LICENSE)
 
-The best way to get in touch with the core engine developers is to join the
-[Godot Contributors Chat](https://chat.godotengine.org).
-
-To get started contributing to the project, see the [contributing guide](CONTRIBUTING.md).
-This document also includes guidelines for reporting bugs.
-
-## Documentation and demos
-
-The official documentation is hosted on [Read the Docs](https://docs.godotengine.org).
-It is maintained by the Godot community in its own [GitHub repository](https://github.com/godotengine/godot-docs).
-
-The [class reference](https://docs.godotengine.org/en/latest/classes/)
-is also accessible from the Godot editor.
-
-We also maintain official demos in their own [GitHub repository](https://github.com/godotengine/godot-demo-projects)
-as well as a list of [awesome Godot community resources](https://github.com/godotengine/awesome-godot).
-
-There are also a number of other
-[learning resources](https://docs.godotengine.org/en/latest/community/tutorials.html)
-provided by the community, such as text and video tutorials, demos, etc.
-Consult the [community channels](https://godotengine.org/community)
-for more information.
-
-[![Code Triagers Badge](https://www.codetriage.com/godotengine/godot/badges/users.svg)](https://www.codetriage.com/godotengine/godot)
-[![Translate on Weblate](https://hosted.weblate.org/widgets/godot-engine/-/godot/svg-badge.svg)](https://hosted.weblate.org/engage/godot-engine/?utm_source=widget)
+Godot Engine is developed by the Godot contributors. This repository is an
+independent community customization and is not affiliated with or endorsed by
+the Godot Foundation.
