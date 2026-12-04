@@ -27,6 +27,7 @@ The release archive includes:
 
 - Unity-inspired default editor theme and dock layout.
 - A centered Play toolbar.
+- A Windows editor build workflow in GitHub Actions.
 
 The source changes are in `editor/editor_node.cpp` and
 `editor/settings/editor_settings.cpp`. The original patch is kept at

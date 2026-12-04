@@ -1,0 +1,26 @@
+name: Build Windows editor
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install SCons
+        run: python -m pip install scons
+
+      - name: Build editor
+        run: scons platform=windows target=editor debug_symbols=no scu_build=yes -j4
+
+      - name: Upload editor
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot-windows-editor
+          path: bin/*.exe
